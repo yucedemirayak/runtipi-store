@@ -22,8 +22,13 @@ $location = Location::firstOrCreate(
 // Use the Server IP from APP_URL for Node FQDN.
 // APP_URL is set to http://<SERVER_IP>:<APP_PORT> by docker-compose.
 // Browser WebSocket connects to FQDN:daemonListen, so FQDN must be
-// the external IP and daemonListen must be the host-mapped port (8081).
+// the external IP and daemonListen must be the host-mapped Wings port.
 $fqdn = parse_url(config('app.url'), PHP_URL_HOST) ?: 'localhost';
+
+// Host ports come from the Runtipi form. daemonListen must match the host port
+// published for Wings, since the browser dials FQDN:daemonListen directly.
+$wingsPort = (int) (getenv('WINGS_PORT') ?: 8801);
+$sftpPort  = (int) (getenv('SFTP_PORT') ?: 2022);
 
 $service = app(NodeCreationService::class);
 $node = $service->handle([
@@ -39,11 +44,11 @@ $node = $service->handle([
     'disk'                 => 10240,
     'disk_overallocate'    => -1,
     'upload_size'          => 100,
-    'daemonListen'         => 8081,
-    'daemonSFTP'           => 2022,
+    'daemonListen'         => $wingsPort,
+    'daemonSFTP'           => $sftpPort,
 ]);
 
-echo "[pterodactyl] Node created: {$node->name} (ID: {$node->id}, FQDN: {$fqdn})\n";
+echo "[pterodactyl] Node created: {$node->name} (ID: {$node->id}, FQDN: {$fqdn}:{$wingsPort})\n";
 
 // Use the model's own getYamlConfiguration() which correctly:
 // - decrypts daemon_token with decrypt() (matching encrypt() used above)

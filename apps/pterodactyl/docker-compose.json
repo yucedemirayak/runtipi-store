@@ -19,16 +19,17 @@
       "name": "pterodactyl-db",
       "image": "mariadb:11",
       "environment": [
-        { "key": "MYSQL_ROOT_PASSWORD", "value": "pterodactylpass" },
+        { "key": "TZ", "value": "${TZ}" },
+        { "key": "MYSQL_ROOT_PASSWORD", "value": "${TIPI_PTERODACTYL_DB_ROOT_PASSWORD}" },
         { "key": "MYSQL_DATABASE", "value": "pterodactyl" },
         { "key": "MYSQL_USER", "value": "pterodactyl" },
-        { "key": "MYSQL_PASSWORD", "value": "pterodactylpass" }
+        { "key": "MYSQL_PASSWORD", "value": "${TIPI_PTERODACTYL_DB_PASSWORD}" }
       ],
       "volumes": [
         { "hostPath": "${APP_DATA_DIR}/db-data", "containerPath": "/var/lib/mysql" }
       ],
       "healthCheck": {
-        "test": "mariadb-admin ping -h localhost -upterodactyl -ppterodactylpass",
+        "test": "mariadb-admin ping -h localhost -upterodactyl -p${TIPI_PTERODACTYL_DB_PASSWORD}",
         "interval": "10s",
         "timeout": "5s",
         "retries": 5
@@ -75,9 +76,11 @@
         { "key": "DB_PORT", "value": "3306" },
         { "key": "DB_DATABASE", "value": "pterodactyl" },
         { "key": "DB_USERNAME", "value": "pterodactyl" },
-        { "key": "DB_PASSWORD", "value": "pterodactylpass" },
+        { "key": "DB_PASSWORD", "value": "${TIPI_PTERODACTYL_DB_PASSWORD}" },
         { "key": "REDIS_HOST", "value": "pterodactyl-redis" },
         { "key": "REDIS_PORT", "value": "6379" },
+        { "key": "WINGS_PORT", "value": "${TIPI_PTERODACTYL_WINGS_PORT}" },
+        { "key": "SFTP_PORT", "value": "${TIPI_PTERODACTYL_SFTP_PORT}" },
         { "key": "PTERODACTYL_ADMIN_EMAIL", "value": "${TIPI_PTERODACTYL_ADMIN_EMAIL}" },
         { "key": "PTERODACTYL_ADMIN_USERNAME", "value": "${TIPI_PTERODACTYL_ADMIN_USERNAME}" },
         { "key": "PTERODACTYL_ADMIN_PASSWORD", "value": "${TIPI_PTERODACTYL_ADMIN_PASSWORD}" }
@@ -98,14 +101,17 @@
       "dependsOn": {
         "pterodactyl-perms": { "condition": "service_started" }
       },
+      "environment": [
+        { "key": "TZ", "value": "${TZ}" }
+      ],
       "addPorts": [
         {
-          "hostPort": "8081",
+          "hostPort": "${TIPI_PTERODACTYL_WINGS_PORT}",
           "containerPort": 8080,
           "tcp": true
         },
         {
-          "hostPort": "2022",
+          "hostPort": "${TIPI_PTERODACTYL_SFTP_PORT}",
           "containerPort": 2022,
           "tcp": true
         }

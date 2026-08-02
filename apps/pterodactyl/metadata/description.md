@@ -27,6 +27,34 @@ This app bundles Pterodactyl Panel and Wings daemon into a single deployment for
 
 | Service | Host Port | Container Port |
 |---------|-----------|---------------|
-| Panel | 8800 | 80 |
-| Wings API | 8081 | 8080 |
-| SFTP | 2022 | 2022 |
+| Panel | 8800 (app port) | 80 |
+| Wings API | Wings Port (default 8801) | 8080 |
+| SFTP | SFTP Port (default 2022) | 2022 |
+
+The Wings and SFTP ports are configurable in the install form — pick free ports if
+the defaults are taken on your host.
+
+**Wings must be reachable from your browser.** The server console, file manager and
+backup downloads connect straight from the browser to Wings, not through the Panel.
+An internal Docker address is not enough.
+
+**Changing the ports after install** does not update the node. The node is only
+created on first boot; afterwards, edit it under **Admin → Nodes → Default Node →
+Configuration** and restart Wings so it picks up the new `config.yml`.
+
+## Credentials
+
+Database passwords are generated randomly on first install and stored in the app's
+`app.env`. They are kept across updates, so the database stays reachable — but if you
+delete the app and reinstall it while keeping the old `db-data` directory, the new
+password will not match. Remove `db-data` too, or restore the old `app.env`.
+
+## Security note
+
+Wings needs access to the Docker socket to create game server containers. This is
+equivalent to root on the host — only install this app if you trust it with that
+level of access.
+
+Game server data lives outside the app data directory, under `/var/lib/pterodactyl`
+on the host. Uninstalling the app does not remove it; delete it manually if you want
+the disk space back.

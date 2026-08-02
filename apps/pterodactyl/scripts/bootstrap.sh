@@ -54,22 +54,36 @@ if [ -n "${PTERODACTYL_ADMIN_EMAIL:-}" ] && \
    [ -n "${PTERODACTYL_ADMIN_USERNAME:-}" ] && \
    [ -n "${PTERODACTYL_ADMIN_PASSWORD:-}" ]; then
 
-  # Check if any admin user already exists
-  admin_count=$(php artisan tinker --execute="echo \Pterodactyl\Models\User::where('root_admin', 1)->count();" 2>/dev/null || echo "")
+  # Check if any admin user already exists. tinker can emit extra output,
+  # so pull the last number out rather than comparing the whole string.
+  admin_output=$(php artisan tinker --execute="echo \Pterodactyl\Models\User::where('root_admin', 1)->count();" 2>&1 || true)
+  admin_count=$(echo "$admin_output" | grep -oE '[0-9]+' | tail -1)
+
+  if [ -z "$admin_count" ]; then
+    log "Could not read the admin count. Raw output from tinker:"
+    echo "$admin_output"
+    log "Trying to create the admin user anyway."
+    admin_count=0
+  fi
 
   if [ "$admin_count" = "0" ]; then
     log "Creating admin user: ${PTERODACTYL_ADMIN_USERNAME} (${PTERODACTYL_ADMIN_EMAIL})"
-    php artisan p:user:make \
+    if create_output=$(php artisan p:user:make \
       --email="${PTERODACTYL_ADMIN_EMAIL}" \
       --username="${PTERODACTYL_ADMIN_USERNAME}" \
       --name-first="Admin" \
       --name-last="User" \
       --password="${PTERODACTYL_ADMIN_PASSWORD}" \
       --admin=1 \
-      --no-interaction
-    log "Admin user created successfully."
+      --no-interaction 2>&1); then
+      log "Admin user created successfully."
+    else
+      log "Admin user creation FAILED. Output:"
+      echo "$create_output"
+      log "The panel will still start — create the user manually with 'php artisan p:user:make'."
+    fi
   else
-    log "Admin user already exists, skipping creation."
+    log "Admin user already exists (${admin_count} found), skipping creation."
   fi
 else
   log "Admin credentials not set, skipping admin user creation."

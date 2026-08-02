@@ -22,14 +22,15 @@ services:
     networks:
       - tipi_main_network
     environment:
-      - MYSQL_ROOT_PASSWORD=pterodactylpass
+      - TZ=${TZ}
+      - MYSQL_ROOT_PASSWORD=${TIPI_PTERODACTYL_DB_ROOT_PASSWORD}
       - MYSQL_DATABASE=pterodactyl
       - MYSQL_USER=pterodactyl
-      - MYSQL_PASSWORD=pterodactylpass
+      - MYSQL_PASSWORD=${TIPI_PTERODACTYL_DB_PASSWORD}
     volumes:
       - ${APP_DATA_DIR}/db-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-upterodactyl", "-ppterodactylpass"]
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-upterodactyl", "-p${TIPI_PTERODACTYL_DB_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -84,10 +85,11 @@ services:
       - DB_PORT=3306
       - DB_DATABASE=pterodactyl
       - DB_USERNAME=pterodactyl
-      - DB_PASSWORD=pterodactylpass
+      - DB_PASSWORD=${TIPI_PTERODACTYL_DB_PASSWORD}
       - REDIS_HOST=pterodactyl-redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD
+      - WINGS_PORT=${TIPI_PTERODACTYL_WINGS_PORT}
+      - SFTP_PORT=${TIPI_PTERODACTYL_SFTP_PORT}
       - PTERODACTYL_ADMIN_EMAIL=${TIPI_PTERODACTYL_ADMIN_EMAIL}
       - PTERODACTYL_ADMIN_USERNAME=${TIPI_PTERODACTYL_ADMIN_USERNAME}
       - PTERODACTYL_ADMIN_PASSWORD=${TIPI_PTERODACTYL_ADMIN_PASSWORD}
@@ -128,8 +130,8 @@ services:
       pterodactyl-perms:
         condition: service_started
     ports:
-      - 8081:8080
-      - 2022:2022
+      - ${TIPI_PTERODACTYL_WINGS_PORT}:8080
+      - ${TIPI_PTERODACTYL_SFTP_PORT}:2022
     networks:
       - tipi_main_network
     environment:

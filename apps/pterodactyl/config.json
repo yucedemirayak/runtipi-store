@@ -11,11 +11,11 @@
     "utilities"
   ],
   "description": "Pterodactyl is a modern game server management panel backed by Docker. This app bundles the Panel and Wings daemon together for single-node deployments.",
-  "tipi_version": 21,
+  "tipi_version": 22,
   "version": "latest",
   "source": "https://github.com/pterodactyl/panel",
   "website": "https://pterodactyl.io/",
-  "exposable": true,
+  "exposable": false,
   "dynamic_config": true,
   "form_fields": [
     {
@@ -24,6 +24,26 @@
       "required": true,
       "env_variable": "TIPI_PTERODACTYL_SERVER_IP",
       "default": "100.77.153.97"
+    },
+    {
+      "type": "number",
+      "label": "Wings Port",
+      "hint": "Host port for the Wings daemon. Browser connects here for server console and file manager. Changing this after install requires updating the node manually in Admin -> Nodes.",
+      "required": true,
+      "min": 1,
+      "max": 65535,
+      "env_variable": "TIPI_PTERODACTYL_WINGS_PORT",
+      "default": 8801
+    },
+    {
+      "type": "number",
+      "label": "SFTP Port",
+      "hint": "Host port for the Wings SFTP server. Used for bulk uploads that exceed the panel upload limit.",
+      "required": true,
+      "min": 1,
+      "max": 65535,
+      "env_variable": "TIPI_PTERODACTYL_SFTP_PORT",
+      "default": 2022
     },
     {
       "type": "email",
@@ -49,6 +69,22 @@
       "default": ""
     },
     {
+      "type": "random",
+      "label": "Database Password",
+      "required": false,
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "TIPI_PTERODACTYL_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Database Root Password",
+      "required": false,
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "TIPI_PTERODACTYL_DB_ROOT_PASSWORD"
+    },
+    {
       "type": "text",
       "label": "Timezone",
       "required": false,
@@ -61,6 +97,6 @@
     "arm64"
   ],
   "created_at": 1771260702000,
-  "updated_at": 1771260702000,
+  "updated_at": 1785715200000,
   "min_tipi_version": "4.5.0"
 }
