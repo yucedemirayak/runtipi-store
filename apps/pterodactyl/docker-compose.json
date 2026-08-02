@@ -97,7 +97,7 @@
     {
       "name": "pterodactyl-wings",
       "image": "ghcr.io/pterodactyl/wings:latest",
-      "internalPort": 8080,
+      "internalPort": "${TIPI_PTERODACTYL_WINGS_PORT}",
       "dependsOn": {
         "pterodactyl-perms": { "condition": "service_started" }
       },
@@ -107,7 +107,7 @@
       "addPorts": [
         {
           "hostPort": "${TIPI_PTERODACTYL_WINGS_PORT}",
-          "containerPort": 8080,
+          "containerPort": "${TIPI_PTERODACTYL_WINGS_PORT}",
           "tcp": true
         },
         {

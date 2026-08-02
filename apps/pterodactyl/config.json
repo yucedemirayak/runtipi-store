@@ -11,7 +11,7 @@
     "utilities"
   ],
   "description": "Pterodactyl is a modern game server management panel backed by Docker. This app bundles the Panel and Wings daemon together for single-node deployments.",
-  "tipi_version": 22,
+  "tipi_version": 23,
   "version": "latest",
   "source": "https://github.com/pterodactyl/panel",
   "website": "https://pterodactyl.io/",
@@ -97,6 +97,6 @@
     "arm64"
   ],
   "created_at": 1771260702000,
-  "updated_at": 1785707934000,
+  "updated_at": 1785708385570,
   "min_tipi_version": "4.5.0"
 }

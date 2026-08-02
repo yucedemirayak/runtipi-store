@@ -28,11 +28,13 @@ This app bundles Pterodactyl Panel and Wings daemon into a single deployment for
 | Service | Host Port | Container Port |
 |---------|-----------|---------------|
 | Panel | 8800 (app port) | 80 |
-| Wings API | Wings Port (default 8801) | 8080 |
+| Wings API | Wings Port (default 8801) | same as host port |
 | SFTP | SFTP Port (default 2022) | 2022 |
 
 The Wings and SFTP ports are configurable in the install form — pick free ports if
-the defaults are taken on your host.
+the defaults are taken on your host. Wings listens on the same port inside the
+container as it does on the host, because the node's `daemonListen` value drives
+both what Wings binds to and what the browser dials.
 
 **Wings must be reachable from your browser.** The server console, file manager and
 backup downloads connect straight from the browser to Wings, not through the Panel.

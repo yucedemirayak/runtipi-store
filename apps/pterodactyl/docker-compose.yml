@@ -130,7 +130,7 @@ services:
       pterodactyl-perms:
         condition: service_started
     ports:
-      - ${TIPI_PTERODACTYL_WINGS_PORT}:8080
+      - ${TIPI_PTERODACTYL_WINGS_PORT}:${TIPI_PTERODACTYL_WINGS_PORT}
       - ${TIPI_PTERODACTYL_SFTP_PORT}:2022
     networks:
       - tipi_main_network
