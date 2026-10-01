@@ -1,0 +1,42 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "Apprise",
+  "id": "apprise",
+  "available": true,
+  "short_desc": "Tek API uzerinden 90+ servise bildirim gonderme",
+  "author": "Chris Caron",
+  "port": 8266,
+  "categories": [
+    "automation",
+    "utilities"
+  ],
+  "description": "Apprise API, tek bir HTTP ucundan Telegram, Discord, ntfy, Gotify, Slack, Pushover ve 90+ servise bildirim gonderen bir ag gecididir. Uygulamalar servise ozel entegrasyon yazmak yerine Apprise URL semalarini kullanir.",
+  "tipi_version": 1,
+  "version": "2.0.0",
+  "source": "https://github.com/caronc/apprise-api",
+  "website": "https://github.com/caronc/apprise",
+  "exposable": true,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Stateful Mode",
+      "env_variable": "APPRISE_STATEFUL_MODE",
+      "default": "simple",
+      "required": false,
+      "options": [
+        { "label": "simple - yapilandirmalari duz dosya olarak sakla", "value": "simple" },
+        { "label": "hash - yapilandirmalari sifreleyerek sakla", "value": "hash" },
+        { "label": "disabled - kalici yapilandirma yok, sadece stateless /notify", "value": "disabled" }
+      ],
+      "hint": "Speedtest Tracker gibi istemciler stateless /notify kullanir; bu ayar sadece Apprise arayuzunde kayitli yapilandirma tutmak icin gereklidir."
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1790844942000,
+  "updated_at": 1790844942000,
+  "min_tipi_version": "4.5.0"
+}

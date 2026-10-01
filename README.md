@@ -15,6 +15,7 @@ Kisisel Runtipi app-store reposu.
 
 ## App'ler
 
+- `apprise`
 - `cloudbeaver`
 - `git-webhook-deploy`
 - `headless-chrome`

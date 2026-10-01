@@ -1,0 +1,51 @@
+{
+  "services": [
+    {
+      "name": "apprise",
+      "image": "caronc/apprise:2.0.0",
+      "isMain": true,
+      "internalPort": 8000,
+      "environment": [
+        {
+          "key": "PUID",
+          "value": "1000"
+        },
+        {
+          "key": "PGID",
+          "value": "1000"
+        },
+        {
+          "key": "TZ",
+          "value": "${TZ}"
+        },
+        {
+          "key": "APPRISE_STATEFUL_MODE",
+          "value": "${APPRISE_STATEFUL_MODE:-simple}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/config",
+          "containerPath": "/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/attach",
+          "containerPath": "/attach"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/plugin",
+          "containerPath": "/plugin"
+        }
+      ],
+      "healthCheck": {
+        "test": "curl -fsS http://localhost:8000/status || exit 1",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "20s"
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json"
+}

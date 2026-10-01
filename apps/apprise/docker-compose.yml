@@ -1,0 +1,46 @@
+version: '3.8'
+services:
+  apprise:
+    container_name: apprise
+    image: caronc/apprise:2.0.0
+    restart: unless-stopped
+    ports:
+      - ${APP_PORT}:8000
+    networks:
+      - tipi_main_network
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${APP_DATA_DIR}/data/attach:/attach
+      - ${APP_DATA_DIR}/data/plugin:/plugin
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      - APPRISE_STATEFUL_MODE=${APPRISE_STATEFUL_MODE:-simple}
+    healthcheck:
+      test: curl -fsS http://localhost:8000/status || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    labels:
+      traefik.enable: true
+      traefik.http.middlewares.apprise-web-redirect.redirectscheme.scheme: https
+      traefik.http.services.apprise.loadbalancer.server.port: 8000
+      traefik.http.routers.apprise-insecure.rule: Host(`${APP_DOMAIN}`)
+      traefik.http.routers.apprise-insecure.entrypoints: web
+      traefik.http.routers.apprise-insecure.service: apprise
+      traefik.http.routers.apprise-insecure.middlewares: apprise-web-redirect
+      traefik.http.routers.apprise.rule: Host(`${APP_DOMAIN}`)
+      traefik.http.routers.apprise.entrypoints: websecure
+      traefik.http.routers.apprise.service: apprise
+      traefik.http.routers.apprise.tls.certresolver: myresolver
+      traefik.http.routers.apprise-local-insecure.rule: Host(`apprise.${LOCAL_DOMAIN}`)
+      traefik.http.routers.apprise-local-insecure.entrypoints: web
+      traefik.http.routers.apprise-local-insecure.service: apprise
+      traefik.http.routers.apprise-local-insecure.middlewares: apprise-web-redirect
+      traefik.http.routers.apprise-local.rule: Host(`apprise.${LOCAL_DOMAIN}`)
+      traefik.http.routers.apprise-local.entrypoints: websecure
+      traefik.http.routers.apprise-local.service: apprise
+      traefik.http.routers.apprise-local.tls: true
+      runtipi.managed: true
