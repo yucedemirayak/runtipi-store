@@ -17,6 +17,7 @@ Kisisel Runtipi app-store reposu.
 
 - `apprise`
 - `cloudbeaver`
+- `freecad`
 - `git-webhook-deploy`
 - `headless-chrome`
 - `mariadb`

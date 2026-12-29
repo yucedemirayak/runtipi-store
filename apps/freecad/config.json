@@ -1,0 +1,51 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "FreeCAD",
+  "id": "freecad",
+  "available": true,
+  "short_desc": "Tarayıcıdan kullanılan parametrik 3D CAD",
+  "author": "FreeCAD Team / LinuxServer.io",
+  "port": 8395,
+  "https": true,
+  "categories": [
+    "utilities",
+    "development"
+  ],
+  "description": "FreeCAD, açık kaynaklı parametrik bir 3D CAD programıdır. Bu sürüm sunucuda çalışır ve tarayıcıdan kullanılır, bilgisayara kurulum gerektirmez.",
+  "tipi_version": 1,
+  "version": "26.3-ls165",
+  "source": "https://github.com/linuxserver/docker-freecad",
+  "website": "https://www.freecad.org/",
+  "exposable": false,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Kullanıcı adı",
+      "env_variable": "FREECAD_USER",
+      "min": 3,
+      "max": 32,
+      "regex": "^[A-Za-z0-9_-]+$",
+      "pattern_error": "Yalnızca İngilizce harf, rakam, tire ve alt çizgi kullan.",
+      "required": true
+    },
+    {
+      "type": "password",
+      "label": "Şifre",
+      "env_variable": "FREECAD_PASSWORD",
+      "min": 12,
+      "max": 64,
+      "regex": "^[A-Za-z0-9_-]+$",
+      "pattern_error": "Yalnızca İngilizce harf, rakam, tire ve alt çizgi kullan.",
+      "hint": "En az 12 karakter. Giren kişi konteyner içinde root olabildiği için güçlü bir şifre seç.",
+      "required": true
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798553244000,
+  "updated_at": 1798553244000,
+  "min_tipi_version": "4.5.0"
+}
