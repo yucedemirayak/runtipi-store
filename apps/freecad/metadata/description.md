@@ -25,9 +25,21 @@ Anyone who can reach the interface can become root inside the container. Do not 
 
 ## Graphics
 
-The **Graphics** field selects what renders the image:
+The **Graphics** field selects what renders the image. The app does not start if the selected device is missing.
 
 - **CPU only** (default): no graphics card is passed to the container.
-- **First GPU / Second GPU**: passes `/dev/dri/renderD128` or `/dev/dri/renderD129` to the container. The app does not start if that device does not exist.
+- **First / Second Intel/AMD GPU**: passes `/dev/dri/renderD128` or `/dev/dri/renderD129`, for cards with open-source drivers.
+- **NVIDIA**: passes all NVIDIA cards through CDI (`nvidia.com/gpu=all`). Not tested yet.
 
 Old cards can be slower than the CPU. In a test with an Intel HD 3000, the GPU gave 4 fps and the CPU gave 39.
+
+### NVIDIA setup
+
+The server needs:
+
+1. NVIDIA driver 580 or newer (595.80 or newer recommended)
+2. NVIDIA Container Toolkit
+3. A CDI definition, created with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml`
+4. A recent Docker version with CDI enabled
+
+`docker run --rm --device nvidia.com/gpu=all ubuntu nvidia-smi` should list the card before you select this option.

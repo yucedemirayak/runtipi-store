@@ -5,7 +5,7 @@ services:
     image: lscr.io/linuxserver/freecad:26.3-ls165
     shm_size: 1gb
     devices:
-      - ${FREECAD_GPU_DEVICE:-/dev/null}:${FREECAD_GPU_DEVICE:-/dev/null}
+      - ${FREECAD_GPU_DEVICE:-/dev/null}
     ports:
       - ${APP_PORT}:3001
     volumes:

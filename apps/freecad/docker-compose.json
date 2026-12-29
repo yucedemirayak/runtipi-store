@@ -7,7 +7,7 @@
       "internalPort": 3001,
       "shmSize": "1gb",
       "devices": [
-        "${FREECAD_GPU_DEVICE:-/dev/null}:${FREECAD_GPU_DEVICE:-/dev/null}"
+        "${FREECAD_GPU_DEVICE:-/dev/null}"
       ],
       "environment": [
         {
