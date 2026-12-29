@@ -6,6 +6,9 @@
       "isMain": true,
       "internalPort": 3001,
       "shmSize": "1gb",
+      "devices": [
+        "${FREECAD_GPU_DEVICE:-/dev/null}:${FREECAD_GPU_DEVICE:-/dev/null}"
+      ],
       "environment": [
         {
           "key": "PUID",
@@ -26,10 +29,6 @@
         {
           "key": "PASSWORD",
           "value": "${FREECAD_PASSWORD}"
-        },
-        {
-          "key": "AUTO_GPU",
-          "value": "false"
         }
       ],
       "volumes": [
@@ -38,8 +37,8 @@
           "containerPath": "/config"
         },
         {
-          "hostPath": "${FREECAD_PARTS_DIR:-${APP_DATA_DIR}/data/parcalar}",
-          "containerPath": "/config/Parcalar"
+          "hostPath": "${FREECAD_PARTS_DIR:-${APP_DATA_DIR}/data/parts}",
+          "containerPath": "/config/Parts"
         }
       ],
       "deploy": {

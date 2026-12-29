@@ -48,6 +48,28 @@
       "pattern_error": "Enter a full path starting with /. Do not use spaces or non-English characters.",
       "hint": "Server folder where your parts are saved, for example /home/user/FreeCAD. It must already exist. Leave empty to use the app's own folder.",
       "required": false
+    },
+    {
+      "type": "text",
+      "label": "Graphics",
+      "env_variable": "FREECAD_GPU_DEVICE",
+      "default": "/dev/null",
+      "options": [
+        {
+          "label": "CPU only (default)",
+          "value": "/dev/null"
+        },
+        {
+          "label": "First GPU (/dev/dri/renderD128)",
+          "value": "/dev/dri/renderD128"
+        },
+        {
+          "label": "Second GPU (/dev/dri/renderD129)",
+          "value": "/dev/dri/renderD129"
+        }
+      ],
+      "hint": "Intel and AMD cards with open-source drivers. Old cards can be slower than the CPU. The app does not start if the selected device does not exist.",
+      "required": false
     }
   ],
   "supported_architectures": [
@@ -55,6 +77,6 @@
     "amd64"
   ],
   "created_at": 1798553244000,
-  "updated_at": 1798556636000,
+  "updated_at": 1798556805000,
   "min_tipi_version": "4.5.0"
 }

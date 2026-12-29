@@ -4,18 +4,19 @@ services:
     container_name: freecad
     image: lscr.io/linuxserver/freecad:26.3-ls165
     shm_size: 1gb
+    devices:
+      - ${FREECAD_GPU_DEVICE:-/dev/null}:${FREECAD_GPU_DEVICE:-/dev/null}
     ports:
       - ${APP_PORT}:3001
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
-      - ${FREECAD_PARTS_DIR:-${APP_DATA_DIR}/data/parcalar}:/config/Parcalar
+      - ${FREECAD_PARTS_DIR:-${APP_DATA_DIR}/data/parts}:/config/Parts
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=${TZ}
       - CUSTOM_USER=${FREECAD_USER}
       - PASSWORD=${FREECAD_PASSWORD}
-      - AUTO_GPU=false
     deploy:
       resources:
         limits:
