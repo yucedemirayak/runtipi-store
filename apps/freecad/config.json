@@ -39,6 +39,15 @@
       "pattern_error": "Yalnızca İngilizce harf, rakam, tire ve alt çizgi kullan.",
       "hint": "En az 12 karakter. Giren kişi konteyner içinde root olabildiği için güçlü bir şifre seç.",
       "required": true
+    },
+    {
+      "type": "text",
+      "label": "Parça klasörü (isteğe bağlı)",
+      "env_variable": "FREECAD_PARTS_DIR",
+      "regex": "^(/[A-Za-z0-9._/-]+)?$",
+      "pattern_error": "/ ile başlayan tam yol yaz. Boşluk ve Türkçe karakter kullanma.",
+      "hint": "Parçaların sunucuda kaydedileceği klasör, örneğin /home/kullanici/FreeCAD. Klasör önceden var olmalı. Boş bırakırsan uygulamanın kendi klasörü kullanılır.",
+      "required": false
     }
   ],
   "supported_architectures": [
@@ -46,6 +55,6 @@
     "amd64"
   ],
   "created_at": 1798553244000,
-  "updated_at": 1798553244000,
+  "updated_at": 1798556323000,
   "min_tipi_version": "4.5.0"
 }

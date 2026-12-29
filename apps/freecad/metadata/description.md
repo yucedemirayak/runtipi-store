@@ -6,14 +6,16 @@ Açık kaynaklı parametrik 3D CAD programı. Sunucuda çalışır, tarayıcıda
 
 - Dahili port: `3001` (HTTPS)
 - Host portu: app portu (varsayılan `8395`)
-- Veri dizini: `/config` (`APP_DATA_DIR/data/config`)
+- Program ayarları: `/config` (`APP_DATA_DIR/data/config`)
+- Parçalar: `/config/Parcalar` (formdaki **Parça klasörü**, boşsa `APP_DATA_DIR/data/parcalar`)
 - Kaynak sınırı: 6 iş parçacığı, 4 GB bellek
 
 ## Kullanım
 
 - Adres `https://` ile açılmalı, `http://` çalışmaz.
 - Sertifikayı konteyner kendisi üretir, bu yüzden tarayıcı ilk girişte uyarı verir.
-- Çalışmalarını `/config` altına kaydet. Başka yere kaydedilen dosyalar güncellemede silinir.
+- Çalışmalarını `/config/Parcalar` altına kaydet. `/config` dışına kaydedilen dosyalar güncellemede silinir.
+- Parça klasörü önceden var olmalı ve `1000` numaralı kullanıcıya ait olmalı. Sonradan değiştirirsen eski dosyalar kendiliğinden taşınmaz.
 - FreeCAD içinden Quit deme, program kapanır ve ekran boş kalır. Olursa uygulamayı Runtipi panelinden Restart et.
 - İşin bitince sekmeyi kapat, bağlıyken boşta da işlemci harcar.
 
