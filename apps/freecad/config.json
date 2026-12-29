@@ -35,8 +35,8 @@
       "env_variable": "FREECAD_PASSWORD",
       "min": 12,
       "max": 64,
-      "regex": "^[A-Za-z0-9_-]+$",
-      "pattern_error": "Use only English letters, digits, hyphens and underscores.",
+      "regex": "^[A-Za-z0-9!@%+=.,:?*^~_-]+$",
+      "pattern_error": "Use only English letters, digits and these symbols: ! @ % + = . , : ? * ^ ~ _ -",
       "hint": "At least 12 characters. Pick a strong one: anyone who logs in can become root inside the container.",
       "required": true
     },
@@ -77,6 +77,6 @@
     "amd64"
   ],
   "created_at": 1798553244000,
-  "updated_at": 1798556805000,
+  "updated_at": 1798556990000,
   "min_tipi_version": "4.5.0"
 }
