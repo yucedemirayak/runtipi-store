@@ -1,28 +1,28 @@
 # FreeCAD
 
-Açık kaynaklı parametrik 3D CAD programı. Sunucuda çalışır, tarayıcıdan kullanılır.
+Open-source parametric 3D CAD. It runs on the server and is used from the browser.
 
-## Varsayılanlar
+## Defaults
 
-- Dahili port: `3001` (HTTPS)
-- Host portu: app portu (varsayılan `8395`)
-- Program ayarları: `/config` (`APP_DATA_DIR/data/config`)
-- Parçalar: `/config/Parcalar` (formdaki **Parça klasörü**, boşsa `APP_DATA_DIR/data/parcalar`)
-- Kaynak sınırı: 6 iş parçacığı, 4 GB bellek
+- Internal port: `3001` (HTTPS)
+- Host port: app port (default `8395`)
+- Program settings: `/config` (`APP_DATA_DIR/data/config`)
+- Parts: `/config/Parcalar` (the **Parts folder** field, or `APP_DATA_DIR/data/parcalar` if left empty)
+- Resource limits: 6 CPU threads, 4 GB of memory
 
-## Kullanım
+## Usage
 
-- Adres `https://` ile açılmalı, `http://` çalışmaz.
-- Sertifikayı konteyner kendisi üretir, bu yüzden tarayıcı ilk girişte uyarı verir.
-- Çalışmalarını `/config/Parcalar` altına kaydet. `/config` dışına kaydedilen dosyalar güncellemede silinir.
-- Parça klasörü önceden var olmalı ve `1000` numaralı kullanıcıya ait olmalı. Sonradan değiştirirsen eski dosyalar kendiliğinden taşınmaz.
-- FreeCAD içinden Quit deme, program kapanır ve ekran boş kalır. Olursa uygulamayı Runtipi panelinden Restart et.
-- İşin bitince sekmeyi kapat, bağlıyken boşta da işlemci harcar.
+- Open the address with `https://`. Plain `http://` does not work.
+- The container generates its own certificate, so the browser shows a warning on the first visit.
+- Save your work under `/config/Parcalar`. Files saved outside `/config` are lost on update.
+- The parts folder must already exist and belong to user ID `1000`. If you change it later, existing files are not moved.
+- Do not use Quit inside FreeCAD: the program closes and leaves an empty screen. If that happens, restart the app from the Runtipi dashboard.
+- Close the browser tab when you are done. An open session uses CPU even when idle.
 
-## Güvenlik
+## Security
 
-Arayüze giren kişi konteyner içinde root olabilir. İnternete açma, yalnızca yerel ağdan veya Tailscale üzerinden kullan. Uygulama bu yüzden `exposable: false` olarak ayarlı.
+Anyone who can reach the interface can become root inside the container. Do not expose it to the internet; use it only on your local network or over Tailscale. This is why the app is set to `exposable: false`.
 
-## Ekran kartı
+## Graphics card
 
-`AUTO_GPU=false`: görüntüyü işlemci çizer. Intel HD 3000 ile yapılan ölçümde ekran kartı daha yavaş kaldı (39 yerine 4 kare/sn).
+`AUTO_GPU=false`: the CPU renders the image. In a test with an Intel HD 3000, the GPU was much slower (4 fps instead of 39).

@@ -3,7 +3,7 @@
   "name": "FreeCAD",
   "id": "freecad",
   "available": true,
-  "short_desc": "Tarayıcıdan kullanılan parametrik 3D CAD",
+  "short_desc": "Parametric 3D CAD in your browser",
   "author": "FreeCAD Team / LinuxServer.io",
   "port": 8395,
   "https": true,
@@ -11,7 +11,7 @@
     "utilities",
     "development"
   ],
-  "description": "FreeCAD, açık kaynaklı parametrik bir 3D CAD programıdır. Bu sürüm sunucuda çalışır ve tarayıcıdan kullanılır, bilgisayara kurulum gerektirmez.",
+  "description": "FreeCAD is an open-source parametric 3D CAD program. This version runs on the server and is used from the browser, with nothing to install on your computer.",
   "tipi_version": 1,
   "version": "26.3-ls165",
   "source": "https://github.com/linuxserver/docker-freecad",
@@ -21,32 +21,32 @@
   "form_fields": [
     {
       "type": "text",
-      "label": "Kullanıcı adı",
+      "label": "Username",
       "env_variable": "FREECAD_USER",
       "min": 3,
       "max": 32,
       "regex": "^[A-Za-z0-9_-]+$",
-      "pattern_error": "Yalnızca İngilizce harf, rakam, tire ve alt çizgi kullan.",
+      "pattern_error": "Use only English letters, digits, hyphens and underscores.",
       "required": true
     },
     {
       "type": "password",
-      "label": "Şifre",
+      "label": "Password",
       "env_variable": "FREECAD_PASSWORD",
       "min": 12,
       "max": 64,
       "regex": "^[A-Za-z0-9_-]+$",
-      "pattern_error": "Yalnızca İngilizce harf, rakam, tire ve alt çizgi kullan.",
-      "hint": "En az 12 karakter. Giren kişi konteyner içinde root olabildiği için güçlü bir şifre seç.",
+      "pattern_error": "Use only English letters, digits, hyphens and underscores.",
+      "hint": "At least 12 characters. Pick a strong one: anyone who logs in can become root inside the container.",
       "required": true
     },
     {
       "type": "text",
-      "label": "Parça klasörü (isteğe bağlı)",
+      "label": "Parts folder (optional)",
       "env_variable": "FREECAD_PARTS_DIR",
       "regex": "^(/[A-Za-z0-9._/-]+)?$",
-      "pattern_error": "/ ile başlayan tam yol yaz. Boşluk ve Türkçe karakter kullanma.",
-      "hint": "Parçaların sunucuda kaydedileceği klasör, örneğin /home/kullanici/FreeCAD. Klasör önceden var olmalı. Boş bırakırsan uygulamanın kendi klasörü kullanılır.",
+      "pattern_error": "Enter a full path starting with /. Do not use spaces or non-English characters.",
+      "hint": "Server folder where your parts are saved, for example /home/user/FreeCAD. It must already exist. Leave empty to use the app's own folder.",
       "required": false
     }
   ],
@@ -55,6 +55,6 @@
     "amd64"
   ],
   "created_at": 1798553244000,
-  "updated_at": 1798556323000,
+  "updated_at": 1798556636000,
   "min_tipi_version": "4.5.0"
 }
